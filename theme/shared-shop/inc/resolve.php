@@ -16,12 +16,7 @@
  * @return mixed
  */
 function shared_shop_resolve_spec( $key, $product ) {
-	if ( shared_shop_catalog_connected() ) {
-		$item  = shared_shop_catalog_item( $product->get_sku() );
-		$value = isset( $item['specs'][ $key ] ) ? $item['specs'][ $key ] : null;
-	} else {
-		$value = function_exists( 'get_field' ) ? get_field( 'spec_' . $key, $product->get_id() ) : null;
-	}
+	$value = function_exists( 'get_field' ) ? get_field( 'spec_' . $key, $product->get_id() ) : null;
 
 	return ( null === $value || '' === $value ) ? '—' : $value;
 }
