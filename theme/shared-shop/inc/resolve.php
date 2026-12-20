@@ -33,7 +33,7 @@ function shared_shop_resolve_spec( $key, $product ) {
  * @return string
  */
 function shared_shop_resolve_name( $product ) {
-	if ( '' !== $product->get_name() || ! shared_shop_catalog_connected() ) {
+	if ( ! shared_shop_catalog_connected() ) {
 		return $product->get_name();
 	}
 
@@ -55,7 +55,7 @@ function shared_shop_resolve_name( $product ) {
  * @return string
  */
 function shared_shop_resolve_price_html( $product ) {
-	if ( '' !== $product->get_price() || ! shared_shop_catalog_connected() ) {
+	if ( ! shared_shop_catalog_connected() ) {
 		return $product->get_price_html();
 	}
 
