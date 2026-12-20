@@ -33,6 +33,8 @@ MARKET=fr bash stand/bin/serve.sh                                 # http://local
 npm ci && npx playwright install chromium && MARKET=fr npx playwright test
 ```
 
+Змінні: `DB_HOST` `DB_PORT` `DB_USER` `DB_PASS` (за замовчуванням 127.0.0.1:3306, root/root), `PORT` (8080), `STAND_DIR` (`.stand`); те саме `PORT` і `STAND_DIR` читає Playwright. Інші ринки — `MARKET=se`, `MARKET=ro` (на іншому порту, якщо запускати разом).
+
 Без локальної бази — у своєму форку: `gh repo fork marchikx/wp-shared-product-catalog && gh workflow run ci.yml`.
 
 ## Що зміниться на вашому коді
