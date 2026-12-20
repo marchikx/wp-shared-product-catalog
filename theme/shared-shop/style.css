@@ -54,3 +54,9 @@ body {
 .woocommerce-product-details__short-description { margin: 18px 0; color: var(--muted); }
 
 .site-footer { padding: 24px 32px; color: var(--muted); font-size: 13px; text-align: center; }
+
+/* WooCommerce's own layout floats the columns; the grid above replaces that. */
+.woocommerce div.product div.images,
+.woocommerce div.product div.summary { float: none; width: auto; margin: 0; }
+.spec-block__row dd { white-space: nowrap; }
+.woocommerce-breadcrumb { margin: 0 0 18px; color: var(--muted); }
