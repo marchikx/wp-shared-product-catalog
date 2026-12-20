@@ -64,18 +64,18 @@ jobs:
           cache: npm
       - run: npm ci
       - uses: actions/cache@v4
-        id: pw
         with:
           path: ~/.cache/ms-playwright
           key: pw-1.55.0-chromium
-      - run: npx playwright install --with-deps chromium
-        if: steps.pw.outputs.cache-hit != 'true'
-      - run: npx playwright install-deps chromium
-        if: steps.pw.outputs.cache-hit == 'true'
+      - name: Playwright browser and system libraries
+        run: |
+          # The runner image ships an apt source for Microsoft packages that is currently unsigned; we do not need it.
+          sudo find /etc/apt -iname '*microsoft*' -delete
+          npx playwright install --with-deps chromium
       - name: Provision ${{ matrix.market }} (clean install, own database)
-        run: stand/bin/provision.sh
+        run: bash stand/bin/provision.sh
       - name: Serve
-        run: stand/bin/serve.sh
+        run: bash stand/bin/serve.sh
       - name: Tests
         run: npx playwright test
       - name: Server log on failure
