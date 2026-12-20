@@ -8,6 +8,8 @@
 // Theme parts.
 require_once get_template_directory() . '/inc/labels.php';
 require_once get_template_directory() . '/inc/acf-fields.php';
+require_once get_template_directory() . '/inc/catalog.php';
+require_once get_template_directory() . '/inc/resolve.php';
 require_once get_template_directory() . '/inc/spec-block.php';
 
 /**
