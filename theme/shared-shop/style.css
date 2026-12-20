@@ -1,0 +1,56 @@
+/*
+Theme Name: Shared Shop
+Description: Minimal classic WooCommerce theme used as a test stand for a shared product catalog.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 7.4
+Text Domain: shared-shop
+*/
+
+:root {
+	--ink: #1d2327;
+	--muted: #6b7378;
+	--line: #e3e6e8;
+	--accent: #b4521f;
+	--paper: #fbfaf8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+	margin: 0;
+	font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	color: var(--ink);
+	background: var(--paper);
+}
+
+.site-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 18px 32px;
+	border-bottom: 1px solid var(--line);
+	background: #fff;
+}
+
+.site-header__name { font-weight: 700; letter-spacing: .02em; }
+.site-header__locale { color: var(--muted); font-size: 14px; }
+
+.site-main { max-width: 1040px; margin: 0 auto; padding: 32px; }
+
+.woocommerce div.product { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; }
+.woocommerce div.product div.images img { width: 100%; height: auto; background: #eee; border-radius: 8px; }
+.woocommerce div.product .summary { margin: 0; }
+.woocommerce-tabs, .related, .upsells { display: none; }
+
+.spec-block { border: 1px solid var(--line); border-radius: 10px; background: #fff; padding: 22px 24px; }
+.spec-block__title { margin: 0 0 4px; font-size: 26px; line-height: 1.2; }
+.spec-block__price { margin: 0 0 18px; font-size: 22px; color: var(--accent); font-weight: 600; }
+.spec-block__list { margin: 0; }
+.spec-block__row { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid var(--line); }
+.spec-block__row dt { color: var(--muted); }
+.spec-block__row dd { margin: 0; font-weight: 600; }
+
+.woocommerce-product-details__short-description { margin: 18px 0; color: var(--muted); }
+
+.site-footer { padding: 24px 32px; color: var(--muted); font-size: 13px; text-align: center; }

@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "products": {
+    "SMK-60": {
+      "names": {
+        "en": "Electric smoker 60 L",
+        "fr": "Fumoir 60 L (nom du catalogue)",
+        "sv": "Rökskåp 60 L (katalognamn)",
+        "ro": "Afumătoare 60 L (nume din catalog)"
+      },
+      "base_price_eur": 399,
+      "specs": {
+        "grates": 4,
+        "capacity_kg": 50,
+        "dimensions_cm": "63 × 63 × 147",
+        "voltage_v": 220
+      }
+    }
+  }
+}

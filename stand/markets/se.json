@@ -1,0 +1,16 @@
+{
+  "market": "se",
+  "locale": "sv_SE",
+  "site_name": "Butik SE (stand)",
+  "connected": true,
+  "currency": { "code": "SEK", "decimal": ",", "thousand": " ", "decimals": 0, "position": "right_space" },
+  "product": {
+    "sku": "SMK-60",
+    "slug": "rokskap-60",
+    "name": "Elektriskt rökskåp 60 L",
+    "short_description": "Rökskåp i rostfritt stål för kall- och varmrökning.",
+    "price": "5290"
+  },
+  "local_specs": { "grates": 4, "capacity_kg": 50, "dimensions_cm": "63 × 63 × 147", "voltage_v": 220 },
+  "expect": { "grates_before": 4, "grates_after": 6 }
+}

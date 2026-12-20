@@ -1,0 +1,7 @@
+{
+  "name": "wp-shared-product-catalog",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": { "@playwright/test": "1.55.0" }
+}

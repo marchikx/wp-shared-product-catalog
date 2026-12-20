@@ -1,0 +1,12 @@
+{
+  "name": "marchikx/wp-shared-product-catalog",
+  "description": "Test stand: a WooCommerce spec block reading a shared catalog",
+  "type": "project",
+  "license": "MIT",
+  "require-dev": {
+    "wp-coding-standards/wpcs": "^3.1",
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+  },
+  "config": { "allow-plugins": { "dealerdirect/phpcodesniffer-composer-installer": true } },
+  "scripts": { "lint": "phpcs" }
+}

@@ -1,0 +1,16 @@
+{
+  "market": "fr",
+  "locale": "fr_FR",
+  "site_name": "Boutique FR (stand)",
+  "connected": true,
+  "currency": { "code": "EUR", "decimal": ",", "thousand": " ", "decimals": 2, "position": "right_space" },
+  "product": {
+    "sku": "SMK-60",
+    "slug": "fumoir-60",
+    "name": "Fumoir électrique 60 L",
+    "short_description": "Fumoir en acier inoxydable pour le fumage à froid et à chaud.",
+    "price": "489"
+  },
+  "local_specs": { "grates": 4, "capacity_kg": 50, "dimensions_cm": "63 × 63 × 147", "voltage_v": 220 },
+  "expect": { "grates_before": 4, "grates_after": 6 }
+}

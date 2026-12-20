@@ -1,0 +1,118 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  WP_VERSION: "7.2"
+  WC_VERSION: "11.4.1"
+  ACF_VERSION: "6.8.13.1"
+
+jobs:
+  lint:
+    name: phpcs (WordPress Coding Standards)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer
+      - run: composer install --no-interaction --prefer-dist
+      - run: vendor/bin/phpcs
+
+  e2e:
+    name: ${{ matrix.market }} (real WordPress + WooCommerce + ACF)
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        market: [fr, se, ro]
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    env:
+      MARKET: ${{ matrix.market }}
+      DB_HOST: 127.0.0.1
+      DB_PORT: "3306"
+      DB_USER: root
+      DB_PASS: root
+      PORT: "8080"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mysqli, mbstring, gd, curl, zip, intl, exif
+          tools: wp-cli
+      - uses: actions/cache@v4
+        with:
+          path: ~/.wp-cli/cache
+          key: wpcli-${{ env.WP_VERSION }}-${{ env.WC_VERSION }}-${{ env.ACF_VERSION }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - uses: actions/cache@v4
+        id: pw
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-1.55.0-chromium
+      - run: npx playwright install --with-deps chromium
+        if: steps.pw.outputs.cache-hit != 'true'
+      - run: npx playwright install-deps chromium
+        if: steps.pw.outputs.cache-hit == 'true'
+      - name: Provision ${{ matrix.market }} (clean install, own database)
+        run: stand/bin/provision.sh
+      - name: Serve
+        run: stand/bin/serve.sh
+      - name: Tests
+        run: npx playwright test
+      - name: Server log on failure
+        if: failure()
+        run: |
+          tail -n 40 .stand/${{ matrix.market }}/server.log || true
+          tail -n 40 .stand/${{ matrix.market }}/wp/wp-content/debug.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: market-${{ matrix.market }}
+          path: |
+            screenshots/
+            results/
+          if-no-files-found: ignore
+
+  summary:
+    name: one line from all three markets
+    needs: e2e
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: market-*
+          merge-multiple: true
+        continue-on-error: true
+      - name: Table
+        run: |
+          {
+            echo "### Result"
+            for m in fr se ro; do
+              f="results/$m.json"
+              if [ -f "$f" ]; then
+                jq -r '"- **\(.market | ascii_upcase)** (connected: \(.connected)): grates \(.grates[0]) → \(.grates[1]); name: \(.name); price: \(.price)"' "$f"
+              else
+                echo "- **${m^^}**: no result (test failed before the final step)"
+              fi
+            done
+          } >> "$GITHUB_STEP_SUMMARY"

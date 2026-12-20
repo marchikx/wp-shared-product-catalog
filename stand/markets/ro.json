@@ -1,0 +1,16 @@
+{
+  "market": "ro",
+  "locale": "ro_RO",
+  "site_name": "Magazin RO (stand)",
+  "connected": false,
+  "currency": { "code": "RON", "decimal": ",", "thousand": ".", "decimals": 2, "position": "right_space" },
+  "product": {
+    "sku": "SMK-60",
+    "slug": "afumatoare-60",
+    "name": "Afumătoare electrică 60 L",
+    "short_description": "Afumătoare din oțel inoxidabil pentru afumare la rece și la cald.",
+    "price": "2399"
+  },
+  "local_specs": { "grates": 4, "capacity_kg": 50, "dimensions_cm": "63 × 63 × 147", "voltage_v": 220 },
+  "expect": { "grates_before": 4, "grates_after": 4 }
+}

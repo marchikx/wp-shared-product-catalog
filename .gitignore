@@ -1,0 +1,7 @@
+.stand/
+node_modules/
+vendor/
+test-results/
+playwright-report/
+screenshots/
+results/
