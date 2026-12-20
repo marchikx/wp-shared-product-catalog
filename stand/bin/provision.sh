@@ -49,6 +49,10 @@ retry wp plugin install woocommerce --version="$WC_VERSION" --activate
 wp db query "DELETE FROM wp_options WHERE option_name IN ('_transient__wc_activation_redirect','_transient_timeout__wc_activation_redirect')"
 retry wp plugin install advanced-custom-fields --version="$ACF_VERSION" --activate
 
+# Site language: install the real language pack (WordPress ignores WPLANG for languages that are not installed).
+LOCALE="$(php -r 'echo json_decode(file_get_contents($argv[1]), true)["locale"];' "$REPO_DIR/stand/markets/$MARKET.json")"
+retry wp language core install "$LOCALE" --activate
+retry wp language plugin install woocommerce "$LOCALE"
 wp plugin is-active woocommerce
 wp plugin is-active advanced-custom-fields
 ln -s "$REPO_DIR/theme/shared-shop" "$WP_DIR/wp-content/themes/shared-shop"
