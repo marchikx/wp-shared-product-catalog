@@ -55,7 +55,8 @@ retry wp language core install "$LOCALE" --activate
 retry wp language plugin install woocommerce "$LOCALE"
 wp plugin is-active woocommerce
 wp plugin is-active advanced-custom-fields
-ln -s "$REPO_DIR/theme/shared-shop" "$WP_DIR/wp-content/themes/shared-shop"
+# A copy, not a symlink: the PHP built-in server does not serve static files through links.
+cp -R "$REPO_DIR/theme/shared-shop" "$WP_DIR/wp-content/themes/shared-shop"
 wp theme activate shared-shop >/dev/null
 
 REPO_DIR="$REPO_DIR" STAND_DIR="$STAND_DIR" CATALOG_PATH="$STAND_DIR/shared/catalog.json" \
