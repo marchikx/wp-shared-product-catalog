@@ -29,11 +29,13 @@
 
 ```bash
 MARKET=fr DB_PORT=3306 DB_PASS=root bash stand/bin/provision.sh   # чиста інсталяція в .stand/fr
-MARKET=fr bash stand/bin/serve.sh                                 # http://localhost:8080
+MARKET=fr bash stand/bin/serve.sh                                 # http://localhost:$PORT (8080 за замовчуванням), у фоні
 npm ci && npx playwright install chromium && MARKET=fr npx playwright test
 ```
 
-Змінні: `DB_HOST` `DB_PORT` `DB_USER` `DB_PASS` (за замовчуванням 127.0.0.1:3306, root/root), `PORT` (8080), `STAND_DIR` (`.stand`); те саме `PORT` і `STAND_DIR` читає Playwright. Інші ринки — `MARKET=se`, `MARKET=ro` (на іншому порту, якщо запускати разом).
+`serve.sh` запускає `wp server` у фоні й повертає керування, коли сторінка товару відповіла 200; сервер живе, доки живе ваша сесія оболонки. Той самий `PORT` задайте для `provision.sh`, `serve.sh` і тесту (сайт встановлюється з адресою `http://localhost:$PORT`).
+
+Змінні: `DB_HOST` `DB_PORT` `DB_USER` `DB_PASS` (за замовчуванням 127.0.0.1:3306, root/root), `PORT` (8080), `STAND_DIR` (`.stand`); `PORT` і `STAND_DIR` читає й Playwright (якщо тести йдуть з іншого місця, `STAND_DIR` має вказувати на ту саму теку `.stand`, яку створив `provision.sh`). Інші ринки — `MARKET=se`, `MARKET=ro` (на іншому порту, якщо запускати разом).
 
 Без локальної бази — у своєму форку: `gh repo fork marchikx/wp-shared-product-catalog && gh workflow run ci.yml`.
 
